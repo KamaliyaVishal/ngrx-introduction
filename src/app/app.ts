@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CounterOutput } from './counter-output/counter-output';
+import { CounterControls } from './counter-controls/counter-controls';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CounterOutput, CounterControls],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
