@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideStore } from '@ngrx/store';
 import { routes } from './app.routes';
 import { counterReducer } from './store/counter.reducer';
+import { decrement } from './store/counter.action';
 
 export const appConfig: ApplicationConfig = {
   providers: [

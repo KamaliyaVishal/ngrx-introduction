@@ -5,3 +5,9 @@ export const increment = createAction(
   '[Counter] Increment',
   props<{ value: number }>(),
 );
+
+export const decrement = createAction(
+  // Follows NgRx '[Source] Event' naming convention for unique action types
+  '[Counter] Decrement',
+  props<{ value: number }>(),
+);
