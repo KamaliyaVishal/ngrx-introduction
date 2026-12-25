@@ -8,11 +8,13 @@ export class CounterService {
 
   increment() {
     this.counter++;
+    console.log(this.counter);
     this.counterChanged.next(this.counter);
   }
 
   decrement() {
     this.counter--;
+    console.log(this.counter);
     this.counterChanged.next(this.counter);
   }
 }

@@ -1,28 +1,20 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { CounterService } from '../counter.service';
+import { Store } from '@ngrx/store';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [AsyncPipe],
   selector: 'app-counter-output',
   styleUrl: './counter-output.css',
   templateUrl: './counter-output.html',
 })
-export class CounterOutput implements OnInit, OnDestroy {
-  counter = 0;
-  counterServiceSub?: Subscription;
+export class CounterOutput {
+  count$: Observable<number>;
 
-  constructor(private counterService: CounterService) {}
-
-  ngOnInit(): void {
-    this.counterServiceSub = this.counterService.counterChanged.subscribe(
-      (newVal) => (this.counter = newVal),
-    );
-  }
-
-  ngOnDestroy(): void {
-    if (this.counterServiceSub) {
-      this.counterServiceSub.unsubscribe();
-    }
+  // Selects the reactive counter state stream from the NgRx store
+  constructor(private store: Store<{ counter: number }>) {
+    this.count$ = store.select((state) => state.counter);
   }
 }
