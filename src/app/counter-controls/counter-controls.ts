@@ -12,7 +12,7 @@ export class CounterControls {
   constructor(private store: Store) {}
 
   increment() {
-    this.store.dispatch(increment());
+    this.store.dispatch(increment({ value: 2 }));
   }
 
   decrement() {}
