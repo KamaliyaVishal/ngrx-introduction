@@ -3,12 +3,15 @@ import { increment } from './counter.action';
 
 // Initializes and manages state transitions for the counter feature
 const initialState = 0;
-export const counterReducer = createReducer(
-  initialState,
-  on(increment, (state, action) => state + action.value),
-);
+// export const counterReducer = createReducer(
+//   initialState,
+//   on(increment, (state, action) => state + action.value),
+// );
 
-// Old way in NgRX
-// export function counterReducer(state = initialState) {
-//   return state;
-// }
+// Supports in old NgRX versions
+export function counterReducer(state = initialState, action: any) {
+  if (action.type === '[Counter] Increment') {
+    return state + action.value;
+  }
+  return state;
+}
