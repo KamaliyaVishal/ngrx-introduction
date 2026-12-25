@@ -4,11 +4,13 @@ import { provideStore } from '@ngrx/store';
 import { routes } from './app.routes';
 import { counterReducer } from './store/counter.reducer';
 import { decrement } from './store/counter.action';
+import { provideEffects } from '@ngrx/effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideStore({ counter: counterReducer }),
+    provideEffects(),
   ],
 };
