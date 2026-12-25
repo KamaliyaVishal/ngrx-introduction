@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { decrement, increment } from '../store/counter.action';
 
@@ -9,7 +9,7 @@ import { decrement, increment } from '../store/counter.action';
   templateUrl: './counter-controls.html',
 })
 export class CounterControls {
-  constructor(private store: Store) {}
+  store = inject(Store);
 
   increment() {
     this.store.dispatch(increment({ value: 2 }));
